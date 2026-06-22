@@ -20,7 +20,7 @@ export default function PostCard({ post, onUpdatePost }) {
   const handleLike = async () => {
     if (!token) return alert('Please login to like posts');
     try {
-      const res = await axios.put(`http://localhost:5000/api/posts/${post._id}/like`, {}, {
+      const res = await axios.put(`https://socialapp-7xpb.onrender.com/api/posts/${post._id}/like`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       onUpdatePost(res.data);
@@ -33,7 +33,7 @@ export default function PostCard({ post, onUpdatePost }) {
   if (!token) return alert('Please login to follow users');
   try {
     // FIXED: Changed '/api/users/' to '/api/auth/' to match your index.js mounting routes
-    const res = await axios.put(`http://localhost:5000/api/auth/${post.username}/follow`, {}, {
+    const res = await axios.put(`https://socialapp-7xpb.onrender.com/api/auth/${post.username}/follow`, {}, {
       headers: { Authorization: `Bearer ${token}` }
     });
     setFollowing(res.data.following);
@@ -51,7 +51,7 @@ export default function PostCard({ post, onUpdatePost }) {
     e.preventDefault();
     if (!token) return alert('Please login to comment');
     try {
-      const res = await axios.post(`http://localhost:5000/api/posts/${post._id}/comment`, { text: commentText }, {
+      const res = await axios.post(`https://socialapp-7xpb.onrender.com/api/posts/${post._id}/comment`, { text: commentText }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       onUpdatePost(res.data);

@@ -17,7 +17,7 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     // Strictly validate that the token is real and contains characters before making the API call
     if (token && token !== 'null' && token !== 'undefined' && token.trim() !== '') {
-      axios.get('http://localhost:5000/api/auth/me', {
+      axios.get('https://socialapp-7xpb.onrender.com/api/auth/me', {
         headers: { Authorization: `Bearer ${token}` }
       })
       .then(res => {

@@ -14,7 +14,7 @@ export default function Signup() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/signup', { username, email, password });
+      const res = await axios.post('https://socialapp-7xpb.onrender.com/api/auth/signup', { username, email, password });
       
       // FIXED: Destructure user and token cleanly from the creation payload
       const { user, token } = res.data;

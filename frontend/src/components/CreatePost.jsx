@@ -16,7 +16,7 @@ export default function CreatePost({ onPostCreated }) {
     e.preventDefault();
     try {
       const res = await axios.post(
-        'http://localhost:5000/api/posts',
+        'https://socialapp-7xpb.onrender.com/api/posts',
         { text, image },
         { headers: { Authorization: `Bearer ${token}` } }
       );

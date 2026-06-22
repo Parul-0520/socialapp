@@ -17,7 +17,7 @@ export default function Feed() {
 
   const fetchInitialPosts = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/posts?page=1&limit=5');
+      const res = await axios.get('https://socialapp-7xpb.onrender.com/api/posts?page=1&limit=5');
       setPosts(res.data);
       setFilteredPosts(res.data);
       if (res.data.length < 5) setHasMore(false);
@@ -49,7 +49,7 @@ export default function Feed() {
     setLoadingMore(true);
     const nextPage = page + 1;
     try {
-      const res = await axios.get(`http://localhost:5000/api/posts?page=${nextPage}&limit=5`);
+      const res = await axios.get(`https://socialapp-7xpb.onrender.com/api/posts?page=${nextPage}&limit=5`);
       if (res.data.length === 0) {
         setHasMore(false);
       } else {

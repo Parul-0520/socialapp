@@ -14,7 +14,7 @@ export default function Login() {
     e.preventDefault();
     try {
       // 1. Send authentication payload to the backend login path
-      const res = await axios.post('http://localhost:5000/api/auth/login', { 
+      const res = await axios.post('https://socialapp-7xpb.onrender.com/api/auth/login', { 
         email: email.trim(), 
         password: password 
       });
